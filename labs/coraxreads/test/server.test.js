@@ -41,6 +41,45 @@ test("book endpoint returns catalog rows", async (t) => {
   assert.deepEqual(await response.json(), books);
 });
 
+test("user registration and login workflow", async (t) => {
+  let storedUser = null;
+  const pool = {
+    query: async (sql, params) => {
+      if (sql.includes("SELECT id FROM users WHERE username = $1")) {
+        return { rows: storedUser ? [storedUser] : [] };
+      }
+      if (sql.includes("INSERT INTO users")) {
+        storedUser = { id: 1, username: params[0], password_hash: params[1] };
+        return { rows: [{ id: 1, username: params[0] }] };
+      }
+      if (sql.includes("SELECT id, username, password_hash FROM users")) {
+        return { rows: storedUser ? [storedUser] : [] };
+      }
+      return { rows: [] };
+    }
+  };
+
+  const baseUrl = await startTestServer(pool, t);
+
+  // Register
+  const regRes = await fetch(`${baseUrl}/api/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: "testuser", password: "securepassword" })
+  });
+  assert.equal(regRes.status, 201);
+  const regData = await regRes.json();
+  assert.equal(regData.username, "testuser");
+
+  // Check /api/me using header token
+  const meRes = await fetch(`${baseUrl}/api/me`, {
+    headers: { "X-Session-Token": regData.token }
+  });
+  assert.equal(meRes.status, 200);
+  const meData = await meRes.json();
+  assert.equal(meData.username, "testuser");
+});
+
 test("home page serves the searchable CoraxReads storefront", async (t) => {
   const baseUrl = await startTestServer({ query: async () => ({ rows: [] }) }, t);
 

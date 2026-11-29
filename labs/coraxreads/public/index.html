@@ -29,10 +29,12 @@
       .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 19px; font-weight: 800; letter-spacing: -1px; text-decoration: none; }
       .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px 10px 10px 3px; background: var(--coral); color: white; font: 800 17px Georgia, serif; }
       .brand span:last-child span { color: var(--coral); }
-      .main-nav { display: flex; align-items: center; gap: 29px; }
-      .main-nav a { color: #626775; font-size: 11px; font-weight: 600; text-decoration: none; }
+      .main-nav { display: flex; align-items: center; gap: 24px; }
+      .main-nav a { color: #626775; font-size: 11px; font-weight: 600; text-decoration: none; cursor: pointer; }
       .main-nav a:hover { color: var(--coral); }
-      .header-button, .hero-button { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 0; border-radius: 5px; background: var(--ink); color: white; cursor: pointer; font-size: 10px; font-weight: 700; text-decoration: none; }
+      .header-actions { display: flex; align-items: center; gap: 10px; }
+      .header-button, .hero-button, .action-btn { display: inline-flex; min-height: 39px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 0; border-radius: 5px; background: var(--ink); color: white; cursor: pointer; font-size: 10px; font-weight: 700; text-decoration: none; }
+      .header-button.secondary { background: #eee5d4; color: var(--ink); }
       .hero { position: relative; min-height: 470px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 20px; padding: 55px max(calc((100vw - 1100px) / 2), 5vw); overflow: hidden; background: var(--cream); }
       .hero::after { content: ""; position: absolute; top: -190px; right: -85px; width: 550px; height: 550px; border: 1px solid #ded5c644; border-radius: 50%; box-shadow: 0 0 0 37px #ded5c622, 0 0 0 75px #ded5c622; }
       .hero-copy { position: relative; z-index: 1; }
@@ -41,7 +43,7 @@
       .hero h1 span { color: var(--coral); font-style: italic; }
       .hero-copy > p:not(.eyebrow) { max-width: 425px; margin: 0 0 23px; color: var(--muted); font-size: 12px; line-height: 1.8; }
       .hero-button { min-height: 43px; padding: 0 17px; background: var(--coral); }
-      .hero-button:hover, .header-button:hover { filter: brightness(.95); }
+      .hero-button:hover, .header-button:hover, .action-btn:hover { filter: brightness(.95); }
       .hero-note { display: flex; align-items: center; gap: 7px; margin-top: 21px; color: #82848a; font-size: 9px; }
       .hero-note span { color: #778448; font-size: 13px; }
       .shelf-scene { position: relative; z-index: 1; height: 330px; display: flex; align-items: center; justify-content: center; }
@@ -58,7 +60,7 @@
       .section-heading h2 { margin: 0; color: var(--ink); font: 800 34px/1.2 Georgia, serif; letter-spacing: -1px; }
       .section-heading h2 span { color: var(--coral); font-style: italic; }
       .section-heading > p { max-width: 345px; margin: 0 0 3px; color: var(--muted); font-size: 10px; line-height: 1.7; }
-      .catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+      .catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: white; margin-bottom: 20px; }
       .catalog-tools label { display: flex; flex: 1; align-items: center; gap: 9px; color: #a16354; font-size: 17px; }
       .catalog-tools input { width: 100%; max-width: 360px; border: 0; outline: 0; color: var(--ink); font-size: 10px; }
       .catalog-tools input::placeholder { color: #a0a0a5; }
@@ -67,7 +69,7 @@
       .catalog-status.error { color: #a44736; }
       .retry-button { margin-left: 8px; padding: 4px 8px; border: 1px solid #d8cfc0; border-radius: 4px; background: white; color: var(--ink); cursor: pointer; font-size: 9px; font-weight: 700; }
       .book-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .book-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: white; transition: transform .18s, box-shadow .18s; }
+      .book-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: white; display: flex; flex-direction: column; justify-content: space-between; transition: transform .18s, box-shadow .18s; }
       .book-card:hover { transform: translateY(-3px); box-shadow: 0 9px 24px #30291f13; }
       .book-art { height: 190px; display: grid; place-items: center; overflow: hidden; border-radius: 5px; background: #f3eddf; }
       .book-cover { width: 113px; height: 158px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 9px; border: 4px solid #f5e8ce; border-radius: 4px 7px 4px 3px; box-shadow: 8px 10px 15px #3e302927, inset 6px 0 #ffffff25; color: #fff4d9; text-align: center; transform: rotate(-3deg); }
@@ -84,7 +86,26 @@
       .book-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; padding-top: 11px; border-top: 1px solid #f0ece4; }
       .book-price { color: #536147; font-size: 11px; font-weight: 800; }
       .book-tag { color: #a0a0a4; font-size: 8px; }
+      .book-actions { margin-top: 10px; display: flex; gap: 8px; }
+      .book-actions button { flex: 1; padding: 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--cream); color: var(--ink); font-size: 9px; font-weight: 700; cursor: pointer; }
+      .book-actions button:hover { background: #f0e6d2; }
       .empty-state { grid-column: 1 / -1; padding: 35px 20px; border: 1px dashed #d9d3c7; border-radius: 7px; color: var(--muted); font-size: 11px; text-align: center; }
+      
+      /* Modals & Forms */
+      .modal-backdrop { position: fixed; inset: 0; background: rgba(36, 45, 66, 0.5); display: grid; place-items: center; z-index: 100; padding: 20px; }
+      .modal-backdrop.hidden { display: none; }
+      .modal-card { width: 100%; max-width: 420px; background: white; border-radius: 10px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+      .modal-card h3 { margin-top: 0; font: 800 20px Georgia, serif; color: var(--ink); }
+      .form-group { margin-bottom: 14px; }
+      .form-group label { display: block; margin-bottom: 5px; font-size: 9px; font-weight: 700; color: var(--muted); }
+      .form-group input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
+      .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+      .form-error { color: #a44736; font-size: 9px; margin-bottom: 10px; }
+
+      .section-tabs { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+      .tab-btn { background: none; border: 0; font: 700 12px Georgia, serif; color: var(--muted); cursor: pointer; padding: 5px 10px; border-radius: 4px; }
+      .tab-btn.active { color: var(--ink); background: var(--cream); }
+
       .about-band { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 26px max(calc((100vw - 1100px) / 2), 5vw); background: #e8e6f4; }
       .about-band h2 { margin: 0 0 6px; color: var(--ink); font: 800 20px Georgia, serif; }
       .about-band p { max-width: 550px; margin: 0; color: #6e6b80; font-size: 10px; line-height: 1.7; }
@@ -100,32 +121,20 @@
       @media (max-width: 700px) {
         .site-header { height: 65px; padding: 0 19px; }
         .main-nav { display: none; }
-        .header-button { min-height: 35px; padding: 0 11px; font-size: 9px; }
         .hero { min-height: 650px; grid-template-columns: 1fr; gap: 0; padding: 46px 22px 10px; }
         .hero h1 { font-size: 51px; }
         .hero-copy > p:not(.eyebrow) { font-size: 11px; }
         .shelf-scene { height: 290px; margin-top: -6px; transform: scale(.88); }
-        .hero::after { top: auto; right: -80px; bottom: -240px; }
         .shop-content { margin: 0 19px; padding: 50px 0 57px; }
         .section-heading { align-items: start; flex-direction: column; gap: 10px; }
         .section-heading h2 { font-size: 30px; }
         .book-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .book-art { height: 160px; }
-        .book-cover { width: 90px; height: 130px; }
-        .book-cover strong { font-size: 10px; }
-        .book-info h3 { font-size: 12px; }
         .about-band { padding: 23px 20px; }
         .about-band h2 { font-size: 17px; }
         .site-footer { align-items: start; flex-direction: column; padding: 19px 20px; }
       }
       @media (max-width: 390px) {
         .book-grid { grid-template-columns: 1fr; }
-        .book-art { height: 190px; }
-        .book-cover { width: 113px; height: 158px; }
-        .catalog-count { font-size: 8px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       }
     </style>
   </head>
@@ -139,7 +148,10 @@
         <a href="#collection">Browse books</a>
         <a href="#about">Our little shop</a>
       </nav>
-      <a class="header-button" href="#collection">Find a good read <span aria-hidden="true">→</span></a>
+      <div id="auth-header" class="header-actions">
+        <button id="btn-login-modal" class="header-button secondary" type="button">Log in</button>
+        <button id="btn-register-modal" class="header-button" type="button">Register</button>
+      </div>
     </header>
 
     <main>
@@ -147,7 +159,7 @@
         <div class="hero-copy">
           <p class="eyebrow">A LITTLE MAGIC ON EVERY PAGE</p>
           <h1>Find your next<br><span>great read.</span></h1>
-          <p>A cozy little bookstore for curious minds. Browse the shelves, find a story that speaks to you, and make room for a new favorite.</p>
+          <p>A cozy little bookstore for curious minds. Browse the shelves, find a story that speaks to you, add books, and build your library.</p>
           <a class="hero-button" href="#collection">Explore the shelves <span aria-hidden="true">↓</span></a>
           <div class="hero-note"><span aria-hidden="true">✦</span> Thoughtful reads, picked with care.</div>
         </div>
@@ -168,14 +180,48 @@
             <p class="eyebrow">PICKED FOR YOUR NEXT CHAPTER</p>
             <h2>Explore the <span>collection</span></h2>
           </div>
-          <p>Every book has a place on our shelf. Search by title or author to find the one you're looking for.</p>
+          <p>Every book has a place on our shelf. Search by title or author, add new books, or claim reads for your personal library.</p>
         </div>
-        <div class="catalog-tools">
-          <label for="book-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search books</span><input id="book-search" type="search" placeholder="Search by title or author" autocomplete="off"></label>
-          <span id="catalog-count" class="catalog-count">Loading the shelves…</span>
+
+        <div class="section-tabs">
+          <button id="tab-catalog" class="tab-btn active" type="button">Book Catalog</button>
+          <button id="tab-library" class="tab-btn" type="button">My Library (<span id="library-count">0</span>)</button>
+          <button id="tab-add-book" class="tab-btn" type="button" style="display:none;">+ Add New Book</button>
         </div>
-        <p id="status" class="catalog-status" role="status" aria-live="polite">A moment while we open the shop…</p>
-        <div id="books" class="book-grid" aria-live="polite"></div>
+
+        <div id="catalog-view">
+          <div class="catalog-tools">
+            <label for="book-search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search books</span><input id="book-search" type="search" placeholder="Search by title or author" autocomplete="off"></label>
+            <span id="catalog-count" class="catalog-count">Loading the shelves…</span>
+          </div>
+          <p id="status" class="catalog-status" role="status" aria-live="polite">A moment while we open the shop…</p>
+          <div id="books" class="book-grid" aria-live="polite"></div>
+        </div>
+
+        <div id="library-view" style="display:none;">
+          <p class="catalog-status">Books you have added to your personal reading library:</p>
+          <div id="library-books" class="book-grid" aria-live="polite"></div>
+        </div>
+
+        <div id="add-book-view" style="display:none; max-width: 500px; background: white; padding: 25px; border: 1px solid var(--line); border-radius: 8px; margin-top: 20px;">
+          <h3 style="margin-top:0; font-family:Georgia,serif;">Add a New Book to Catalog</h3>
+          <form id="add-book-form">
+            <div class="form-error" id="add-book-error"></div>
+            <div class="form-group">
+              <label for="new-title">Book Title</label>
+              <input id="new-title" type="text" required placeholder="e.g. Advanced CI/CD Pipelines">
+            </div>
+            <div class="form-group">
+              <label for="new-author">Author Name</label>
+              <input id="new-author" type="text" required placeholder="e.g. M. Engineer">
+            </div>
+            <div class="form-group">
+              <label for="new-price">Price (USD)</label>
+              <input id="new-price" type="number" step="0.01" min="0" required placeholder="19.99">
+            </div>
+            <button class="action-btn" type="submit">Publish Book to Shelf</button>
+          </form>
+        </div>
       </section>
 
       <section class="about-band" id="about">
@@ -188,6 +234,50 @@
       </section>
     </main>
 
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3>Welcome Back</h3>
+        <div class="form-error" id="login-error"></div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password">
+          </div>
+          <div class="form-actions">
+            <button class="header-button secondary" type="button" id="login-cancel">Cancel</button>
+            <button class="header-button" type="submit">Log in</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h3>Create an Account</h3>
+        <div class="form-error" id="register-error"></div>
+        <form id="register-form">
+          <div class="form-group">
+            <label for="register-username">Username (min 3 chars)</label>
+            <input id="register-username" type="text" required minlength="3" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password (min 6 chars)</label>
+            <input id="register-password" type="password" required minlength="6" autocomplete="new-password">
+          </div>
+          <div class="form-actions">
+            <button class="header-button secondary" type="button" id="register-cancel">Cancel</button>
+            <button class="header-button" type="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <a class="brand" href="#" aria-label="CoraxReads home"><span class="brand-mark" aria-hidden="true">C</span><span>corax<span>reads</span></span></a>
       <p>Thanks for stopping by. Come back for another chapter.</p>
@@ -195,11 +285,271 @@
     </footer>
 
     <script>
+      let currentUser = null;
+      let books = [];
+      let userLibrary = [];
+
       const status = document.querySelector("#status");
       const list = document.querySelector("#books");
+      const libraryList = document.querySelector("#library-books");
       const search = document.querySelector("#book-search");
       const count = document.querySelector("#catalog-count");
-      let books = [];
+      const libraryCount = document.querySelector("#library-count");
+
+      const authHeader = document.querySelector("#auth-header");
+      const tabCatalog = document.querySelector("#tab-catalog");
+      const tabLibrary = document.querySelector("#tab-library");
+      const tabAddBook = document.querySelector("#tab-add-book");
+      const catalogView = document.querySelector("#catalog-view");
+      const libraryView = document.querySelector("#library-view");
+      const addBookView = document.querySelector("#add-book-view");
+
+      const loginModal = document.querySelector("#login-modal");
+      const registerModal = document.querySelector("#register-modal");
+
+      // Tabs
+      tabCatalog.addEventListener("click", () => {
+        tabCatalog.classList.add("active");
+        tabLibrary.classList.remove("active");
+        tabAddBook.classList.remove("active");
+        catalogView.style.display = "block";
+        libraryView.style.display = "none";
+        addBookView.style.display = "none";
+      });
+
+      tabLibrary.addEventListener("click", () => {
+        if (!currentUser) {
+          loginModal.classList.remove("hidden");
+          return;
+        }
+        tabLibrary.classList.add("active");
+        tabCatalog.classList.remove("active");
+        tabAddBook.classList.remove("active");
+        catalogView.style.display = "none";
+        libraryView.style.display = "block";
+        addBookView.style.display = "none";
+        loadUserLibrary();
+      });
+
+      tabAddBook.addEventListener("click", () => {
+        if (!currentUser) return;
+        tabAddBook.classList.add("active");
+        tabCatalog.classList.remove("active");
+        tabLibrary.classList.remove("active");
+        catalogView.style.display = "none";
+        libraryView.style.display = "none";
+        addBookView.style.display = "block";
+      });
+
+      // Modals
+      document.querySelector("#btn-login-modal").addEventListener("click", () => loginModal.classList.remove("hidden"));
+      document.querySelector("#login-cancel").addEventListener("click", () => loginModal.classList.add("hidden"));
+      document.querySelector("#btn-register-modal").addEventListener("click", () => registerModal.classList.remove("hidden"));
+      document.querySelector("#register-cancel").addEventListener("click", () => registerModal.classList.add("hidden"));
+
+      async function checkAuth() {
+        try {
+          const res = await fetch("/api/me");
+          if (res.ok) {
+            currentUser = await res.json();
+            updateAuthUI();
+            loadUserLibrary();
+          }
+        } catch {
+          currentUser = null;
+        }
+      }
+
+      function updateAuthUI() {
+        if (currentUser) {
+          authHeader.innerHTML = `
+            <span style="font-size:10px; font-weight:700;">Hi, ${currentUser.username}</span>
+            <button id="btn-logout" class="header-button secondary" type="button">Log out</button>
+          `;
+          document.querySelector("#btn-logout").addEventListener("click", logout);
+          tabAddBook.style.display = "inline-block";
+        } else {
+          authHeader.innerHTML = `
+            <button id="btn-login-modal" class="header-button secondary" type="button">Log in</button>
+            <button id="btn-register-modal" class="header-button" type="button">Register</button>
+          `;
+          document.querySelector("#btn-login-modal").addEventListener("click", () => loginModal.classList.remove("hidden"));
+          document.querySelector("#btn-register-modal").addEventListener("click", () => registerModal.classList.add("hidden")); // wait, fix modal open
+          document.querySelector("#btn-register-modal").addEventListener("click", () => registerModal.classList.remove("hidden"));
+          tabAddBook.style.display = "none";
+          libraryCount.textContent = "0";
+        }
+      }
+
+      async function logout() {
+        await fetch("/api/logout", { method: "POST" });
+        currentUser = null;
+        userLibrary = [];
+        updateAuthUI();
+        tabCatalog.click();
+        loadBooks();
+      }
+
+      // Login form submission
+      document.querySelector("#login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.querySelector("#login-error");
+        errEl.textContent = "";
+        const username = document.querySelector("#login-username").value;
+        const password = document.querySelector("#login-password").value;
+        try {
+          const res = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Login failed");
+          currentUser = data;
+          loginModal.classList.add("hidden");
+          updateAuthUI();
+          loadBooks();
+          loadUserLibrary();
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      });
+
+      // Register form submission
+      document.querySelector("#register-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.querySelector("#register-error");
+        errEl.textContent = "";
+        const username = document.querySelector("#register-username").value;
+        const password = document.querySelector("#register-password").value;
+        try {
+          const res = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Registration failed");
+          currentUser = data;
+          registerModal.classList.add("hidden");
+          updateAuthUI();
+          loadBooks();
+          loadUserLibrary();
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      });
+
+      // Add book form submission
+      document.querySelector("#add-book-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errEl = document.querySelector("#add-book-error");
+        errEl.textContent = "";
+        const title = document.querySelector("#new-title").value;
+        const author = document.querySelector("#new-author").value;
+        const price_cents = Math.round(Number.parseFloat(document.querySelector("#new-price").value) * 100);
+        try {
+          const res = await fetch("/api/books", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, author, price_cents })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Failed to add book");
+          document.querySelector("#add-book-form").reset();
+          tabCatalog.click();
+          loadBooks();
+        } catch (err) {
+          errEl.textContent = err.message;
+        }
+      });
+
+      async function addToLibrary(bookId) {
+        if (!currentUser) {
+          loginModal.classList.remove("hidden");
+          return;
+        }
+        try {
+          const res = await fetch("/api/user/books", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ book_id: bookId })
+          });
+          if (!res.ok) throw new Error("Failed to add book to library");
+          loadUserLibrary();
+          alert("Book added to your library!");
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      async function loadUserLibrary() {
+        if (!currentUser) return;
+        try {
+          const res = await fetch("/api/user/books");
+          if (res.ok) {
+            userLibrary = await res.json();
+            libraryCount.textContent = userLibrary.length;
+            renderLibraryBooks();
+          }
+        } catch (err) {
+          console.error("Failed to load user library:", err);
+        }
+      }
+
+      function renderBookCard(book, index, isLibrary = false) {
+        const card = document.createElement("article");
+        card.className = "book-card";
+        const art = document.createElement("div");
+        art.className = "book-art";
+        art.setAttribute("aria-hidden", "true");
+        const cover = document.createElement("div");
+        cover.className = `book-cover tone-${(book.id - 1) % 4}`;
+        const coverTitle = document.createElement("strong");
+        coverTitle.textContent = book.title;
+        const coverAuthor = document.createElement("small");
+        coverAuthor.textContent = book.author;
+        cover.append(coverTitle, coverAuthor);
+        art.append(cover);
+
+        const info = document.createElement("div");
+        info.className = "book-info";
+        const title = document.createElement("h3");
+        title.textContent = book.title;
+        const author = document.createElement("p");
+        author.className = "book-author";
+        author.textContent = `by ${book.author}`;
+        const meta = document.createElement("div");
+        meta.className = "book-meta";
+        const price = document.createElement("span");
+        price.className = "book-price";
+        price.textContent = new Intl.NumberFormat(undefined, {
+          style: "currency",
+          currency: "USD",
+        }).format(book.price_cents / 100);
+        const tag = document.createElement("span");
+        tag.className = "book-tag";
+        tag.textContent = isLibrary ? "In your library" : (index === 0 ? "A reader favorite" : "On our shelves");
+        meta.append(price, tag);
+        info.append(title, author, meta);
+
+        card.append(art, info);
+
+        if (!isLibrary && currentUser) {
+          const actions = document.createElement("div");
+          actions.className = "book-actions";
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          const alreadyOwned = userLibrary.some(b => b.id === book.id);
+          addBtn.textContent = alreadyOwned ? "In Library ✓" : "+ Add to My Library";
+          addBtn.disabled = alreadyOwned;
+          addBtn.addEventListener("click", () => addToLibrary(book.id));
+          actions.append(addBtn);
+          card.append(actions);
+        }
+
+        return card;
+      }
 
       function renderBooks() {
         const query = search.value.trim().toLowerCase();
@@ -218,45 +568,24 @@
         }
 
         for (const [index, book] of visibleBooks.entries()) {
-          const card = document.createElement("article");
-          card.className = "book-card";
-          const art = document.createElement("div");
-          art.className = "book-art";
-          art.setAttribute("aria-hidden", "true");
-          const cover = document.createElement("div");
-          cover.className = `book-cover tone-${(book.id - 1) % 4}`;
-          const coverTitle = document.createElement("strong");
-          coverTitle.textContent = book.title;
-          const coverAuthor = document.createElement("small");
-          coverAuthor.textContent = book.author;
-          cover.append(coverTitle, coverAuthor);
-          art.append(cover);
-
-          const info = document.createElement("div");
-          info.className = "book-info";
-          const title = document.createElement("h3");
-          title.textContent = book.title;
-          const author = document.createElement("p");
-          author.className = "book-author";
-          author.textContent = `by ${book.author}`;
-          const meta = document.createElement("div");
-          meta.className = "book-meta";
-          const price = document.createElement("span");
-          price.className = "book-price";
-          price.textContent = new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(book.price_cents / 100);
-          const tag = document.createElement("span");
-          tag.className = "book-tag";
-          tag.textContent = index === 0 ? "A reader favorite" : "On our shelves";
-          meta.append(price, tag);
-          info.append(title, author, meta);
-          card.append(art, info);
-          list.append(card);
+          list.append(renderBookCard(book, index, false));
         }
         count.textContent = `${visibleBooks.length} ${visibleBooks.length === 1 ? "book" : "books"}`;
         status.textContent = "";
+      }
+
+      function renderLibraryBooks() {
+        libraryList.replaceChildren();
+        if (!userLibrary.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty-state";
+          empty.textContent = "Your library is empty. Browse the catalog and add books you love!";
+          libraryList.append(empty);
+          return;
+        }
+        for (const [index, book] of userLibrary.entries()) {
+          libraryList.append(renderBookCard(book, index, true));
+        }
       }
 
       async function loadBooks() {
@@ -271,6 +600,7 @@
           if (!Array.isArray(data)) throw new Error("The catalog response was not a book list.");
           books = data;
           renderBooks();
+          if (currentUser) loadUserLibrary();
         } catch (error) {
           console.error("CoraxReads could not load its book catalog:", error);
           status.classList.add("error");
@@ -286,7 +616,7 @@
       }
 
       search.addEventListener("input", renderBooks);
-      loadBooks();
+      checkAuth().then(() => loadBooks());
     </script>
   </body>
 </html>
