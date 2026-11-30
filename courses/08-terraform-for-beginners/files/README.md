@@ -1,130 +1,182 @@
-# Terraform: the code for this course
+# Terraform for Beginners: the code
 
-Everything you need to finish the Terraform course is in this folder. Copy it into your own workspace, run it, and it works.
+This folder holds four AWS resources written as code, and a free way to create them on your own machine.
 
 ## Prerequisites
 
 1. Terraform 1.6 or newer. Check with `terraform version`.
-2. Docker Desktop or Docker Engine running. Check with `docker ps`.
-3. For the cloud path only: an AWS account, with `aws configure` already done.
+2. Docker running. Check with `docker ps`.
+3. No AWS account needed for the local path.
 
 ## Learning objectives
 
-1. Read a Terraform configuration and name each block's job.
-2. Separate variables, resources and outputs into their own files.
-3. Run the four commands that matter: `init`, `plan`, `apply`, `destroy`.
-4. Prove what Terraform created, then prove it removed it.
+By the end you can:
+
+1. Read a Terraform project and say which file does what.
+2. Explain the difference between `plan` and `apply`.
+3. Change one value in `variables.tf` and see the plan change.
+4. Read outputs instead of hunting in a console.
+5. Destroy everything you created.
+
+## The four files that matter
+
+| File | What it holds |
+|---|---|
+| `provider.tf` | Which cloud to talk to, and where it lives |
+| `variables.tf` | The values you might change, in one place |
+| `main.tf` | The resources you want to exist |
+| `outputs.tf` | What Terraform should print back to you |
+
+That split is the habit worth copying into every Terraform project you ever write.
 
 ## Two ways to run this course
 
-| | Local (free) | Cloud (your free tier) |
+| | Local (free) | Cloud (paid) |
 |---|---|---|
-| Folder | this folder | `cloud-s3/` |
-| Cost | $0 | pennies, if you destroy the same day |
-| Command | `terraform apply` | `cd cloud-s3 && terraform apply` |
+| What AWS is | The `floci` emulator in `docker-compose.yml` | Real AWS |
+| What changes | Nothing | Remove the `endpoints` block in `provider.tf` and set real credentials |
+| Cost | $0 | Real usage charges |
 
-Start local. Do the cloud version only when the local one makes sense to you.
+Start local. The Terraform code is identical either way, which is the point.
 
-## Step 1: Copy the files and start Terraform
+## Step 1: Start the local AWS emulator
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
+docker compose up -d
+```
+
+**What you should see:**
+
+```text
+✔ Container files-floci-1  Started
+```
+
+It listens on port 4566. That is the address in `provider.tf`.
+
+## Step 2: Download the provider
+
+```bash
 terraform init
 ```
 
-Expected output:
+**What you should see:**
 
 ```text
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above.
+
 Terraform has been successfully initialized!
 ```
 
-## Step 2: See what Terraform would do
+## Step 3: See the plan before you build
 
 ```bash
 terraform plan
 ```
 
-Expected output, near the end:
+**What you should see, near the end:**
 
 ```text
-Plan: 2 to add, 0 to change, 0 to destroy.
+Plan: 4 to add, 0 to change, 0 to destroy.
 ```
 
-## Step 3: Create it
+Four, because `main.tf` declares four resources: a bucket, a queue, a table and a parameter. Nothing is created yet. Plan only tells you what would happen.
+
+## Step 4: Build it
 
 ```bash
-terraform apply
+terraform apply -auto-approve
 ```
 
-Type `yes` when asked. Expected output:
+**What you should see:**
 
 ```text
-Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
 
 Outputs:
 
-container_name = "coraxshift-web"
-network_name   = "coraxshift-net"
-web_url        = "http://localhost:8080"
+bucket_name   = "coraxshift-terraform-bucket"
+queue_url     = "http://localhost:4566/000000000000/coraxshift-terraform-jobs"
+ssm_parameter = "/coraxshift/environment"
+table_name    = "coraxshift-terraform-items"
 ```
 
-Open http://localhost:8080. You should see the nginx welcome page.
-
-## Step 4: Prove Terraform knows what it built
+## Step 5: Prove the resources exist
 
 ```bash
-docker ps --filter name=coraxshift-web
+docker exec -it files-floci-1 sh -c 'ls /app/data 2>/dev/null | head'
 ```
 
-Expected output:
-
-```text
-CONTAINER ID   IMAGE          ...   NAMES
-a1b2c3d4e5f6   nginx:alpine   ...   coraxshift-web
-```
-
-## Step 5: Change one value and watch the plan
+Or, if you have the AWS CLI:
 
 ```bash
-terraform apply -var="web_port=8090"
+aws --endpoint-url http://localhost:4566 s3 ls
 ```
 
-Expected output:
+**What you should see:**
 
 ```text
-Plan: 0 to add, 1 to change, 0 to destroy.
+2026-11-30 09:14:22 coraxshift-terraform-bucket
 ```
 
-Terraform does not rebuild everything. It changes what you asked it to change. That is the whole point.
+## Step 6: Change one value
 
-## Step 6: Clean up
+Open `variables.tf` and change `bucket_name` to `coraxshift-bucket-v2`, then:
 
 ```bash
-terraform destroy
+terraform plan
 ```
 
-Expected output:
+**What you should see:**
 
 ```text
-Destroy complete! Resources: 2 destroyed.
+Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-Confirm nothing is left:
+One added, one destroyed, because a bucket name cannot be renamed in place. This is the lesson: changing a variable is not always a small change. Read the plan every time.
+
+Apply it if you like, then continue.
+
+## Step 7: Break it on purpose
+
+Comment out the `s3 = var.localstack_endpoint` line in `provider.tf`, then run `terraform plan`.
+
+**What you should see:**
+
+```text
+Error: error configuring S3 Backend: no valid credential sources for S3 Backend found.
+```
+
+That error is the lesson: without the endpoint, Terraform stops talking to your emulator and starts looking for real AWS credentials.
+
+Put the line back before you continue.
+
+## Step 8: Destroy everything
 
 ```bash
-docker ps --filter name=coraxshift-web
+terraform destroy -auto-approve
+docker compose down
 ```
 
-Expected output:
+**What you should see:**
 
 ```text
-CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+Destroy complete! Resources: 4 destroyed.
 ```
+
+Run `terraform plan` once more. It should say `No changes. Your infrastructure matches the configuration.` Nothing left, nothing billing.
 
 ## What you learned
 
-1. `versions.tf` pins the Terraform and provider versions, so the code behaves the same next year.
-2. `variables.tf` holds the values you might change, so the resources stay readable.
-3. `main.tf` describes the desired state. Terraform works out the steps.
-4. `outputs.tf` prints what you need to use or verify afterwards.
-5. `terraform plan` is the honest preview, and `terraform destroy` is how you stop paying.
+| Command | What it means |
+|---|---|
+| `terraform init` | Download the providers this project needs |
+| `terraform plan` | Show what would change, without changing it |
+| `terraform apply` | Make the changes |
+| `terraform output` | Print the values listed in `outputs.tf` |
+| `terraform destroy` | Delete everything this project created |
+| `var.name` | Read a value from `variables.tf` instead of hardcoding it |
+
+## Cost
+
+$0 on the local path. On real AWS, four small resources like these cost a few cents a day, and the bucket is free until you store data. Destroy when you finish.

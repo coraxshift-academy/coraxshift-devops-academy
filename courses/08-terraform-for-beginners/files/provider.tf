@@ -8,7 +8,7 @@ terraform {
 }
 
 provider "aws" {
-  region     = "us-east-1"
+  region     = var.aws_region
   access_key = "test"
   secret_key = "test"
 
@@ -18,11 +18,11 @@ provider "aws" {
   s3_use_path_style           = true
 
   endpoints {
-    dynamodb       = "http://localhost:4566"
-    secretsmanager = "http://localhost:4566"
-    s3             = "http://localhost:4566"
-    sns            = "http://localhost:4566"
-    sqs            = "http://localhost:4566"
-    ssm            = "http://localhost:4566"
+    dynamodb       = var.localstack_endpoint
+    secretsmanager = var.localstack_endpoint
+    s3             = var.localstack_endpoint
+    sns            = var.localstack_endpoint
+    sqs            = var.localstack_endpoint
+    ssm            = var.localstack_endpoint
   }
 }
