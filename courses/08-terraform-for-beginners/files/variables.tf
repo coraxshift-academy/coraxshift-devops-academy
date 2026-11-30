@@ -4,7 +4,7 @@ variable "aws_region" {
   default     = "us-east-1"
 }
 
-variable "localstack_endpoint" {
+variable "emulator_endpoint" {
   description = "Where the local AWS emulator listens. Leave as is for the free local path."
   type        = string
   default     = "http://localhost:4566"
