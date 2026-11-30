@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and change what you need.
+aws_region          = "us-east-1"
+localstack_endpoint = "http://localhost:4566"
+bucket_name         = "coraxshift-terraform-bucket"
+queue_name          = "coraxshift-terraform-jobs"
+table_name          = "coraxshift-terraform-items"
+ssm_parameter_name  = "/coraxshift/environment"
+environment         = "local"
