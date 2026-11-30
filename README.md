@@ -41,7 +41,7 @@ Take the courses in order. Each one builds on the one before it.
 | 03 | [Bash Scripting](courses/03-bash-scripting-for-beginners) | A backup and health script | Ready |
 | 04 | [Git & GitHub](courses/04-git-and-github-for-beginners) | Your work in a repo with real history | Beta, being tested |
 | 05 | [DevOps Fundamentals](courses/05-software-delivery-lifecycle-for-beginners) | A delivery plan for one app | Ready |
-| 06 | [Docker & Containers](courses/06-docker-for-beginners) | The app running in containers | Beta, being tested |
+| 06 | [Docker & Containers](courses/06-docker-for-beginners) | The app running in containers | Ready |
 | 07 | [CI/CD](courses/07-cicd-for-beginners) | A pipeline that ships on every push | Beta, being tested |
 | 08 | [Terraform](courses/08-terraform-for-beginners) | Infrastructure written as code | Ready |
 | 09 | [Ansible](courses/09-ansible-for-beginners) | Servers configured by playbook | Ready |
@@ -49,6 +49,7 @@ Take the courses in order. Each one builds on the one before it.
 | 11 | [Kubernetes](courses/11-kubernetes-for-beginners) | The app self-healing in a cluster | Beta, being tested |
 | 12 | [Monitoring & Observability](courses/12-monitoring-for-beginners) | Dashboards, alerts and a runbook | Beta, being tested |
 | 13 | [Capstone Project](courses/13-capstone-project) | The whole path, proven and defended | Ready |
+| 14 | [Azure for Beginners](courses/14-azure-for-beginners) | A website served from cloud storage | Beta, being tested |
 
 **Ready** means the commands were run and checked. **Beta** means the course is written and partly checked, and we are finishing hands-on testing. Tell us if something does not match your screen.
 
