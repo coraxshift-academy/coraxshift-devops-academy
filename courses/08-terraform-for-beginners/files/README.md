@@ -139,7 +139,7 @@ Apply it if you like, then continue.
 
 ## Step 7: Break it on purpose
 
-Comment out the `s3 = var.localstack_endpoint` line in `provider.tf`, then run `terraform plan`.
+Comment out the `s3 = var.emulator_endpoint` line in `provider.tf`, then run `terraform plan`.
 
 **What you should see:**
 

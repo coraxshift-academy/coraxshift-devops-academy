@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create the bucket. Against LocalStack this is free and instant.
+# Create the bucket. Against Floci this is free and instant.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 

@@ -4,5 +4,5 @@ set -euo pipefail
 source "$(dirname "$0")/env.sh"
 
 aws --endpoint-url "$ENDPOINT" s3 rb "s3://$BUCKET" --force
-docker compose -f "$(dirname "$0")/../docker-compose.localstack.yml" down -v
-echo "Bucket removed and LocalStack stopped."
+docker compose -f "$(dirname "$0")/../docker-compose.yml" down -v
+echo "Bucket removed and Floci stopped."

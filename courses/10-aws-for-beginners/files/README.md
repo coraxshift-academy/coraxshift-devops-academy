@@ -1,6 +1,6 @@
 # AWS: the code for this course
 
-Every command in the AWS classes is here as a script you can run. The same scripts work against LocalStack on your laptop (free) and against your real AWS account (a few cents, if you clean up).
+Every command in the AWS classes is here as a script you can run. The same scripts work against Floci on your laptop (free) and against your real AWS account (a few cents, if you clean up).
 
 ## Prerequisites
 
@@ -17,25 +17,25 @@ Every command in the AWS classes is here as a script you can run. The same scrip
 
 ## Two ways to run this course
 
-| | LocalStack (free) | Real AWS (your account) |
+| | Floci (free) | Real AWS (your account) |
 |---|---|---|
 | Endpoint | `http://localhost:4566` | none, the CLI uses AWS |
 | Credentials | fake, `test` / `test` | your real keys from `aws configure` |
 | Cost | $0 | pennies, but only if you clean up |
 | Command | `source scripts/env.sh` then the script | `unset ENDPOINT` and use the same commands without `--endpoint-url` |
 
-Start with LocalStack. Only move to real AWS when the local run is boring.
+Start with Floci. Only move to real AWS when the local run is boring.
 
-## Step 1: Start LocalStack
+## Step 1: Start Floci
 
 ```bash
-docker compose -f docker-compose.localstack.yml up -d
+docker compose -f docker-compose.yml up -d
 ```
 
 Expected output:
 
 ```text
-✔ Container files-localstack-1  Started
+✔ Container files-floci-1  Started
 ```
 
 ## Step 2: Check the CLI and the endpoint
@@ -51,8 +51,8 @@ Expected output:
 AWS CLI version:
 aws-cli/2.17.0 Python/3.11 Linux exe/x86_64
 
-Is LocalStack up?
-If you saw no error above, LocalStack is ready.
+Is Floci up?
+If you saw no error above, Floci is ready.
 ```
 
 ## Step 3: Create the bucket
@@ -101,7 +101,7 @@ Expected output:
 
 ```text
 delete: s3://coraxshift-lab/index.html
-Bucket removed and LocalStack stopped.
+Bucket removed and Floci stopped.
 ```
 
 ## The cloud path
@@ -116,7 +116,7 @@ An empty bucket still counts as a resource. Delete it, do not just empty it.
 
 ## What you learned
 
-1. `--endpoint-url` points the same CLI at a different server. That is all LocalStack is.
+1. `--endpoint-url` points the same CLI at a different server. That is all Floci is.
 2. Fake credentials work locally because nothing is checking them.
 3. `aws s3 cp` uploads and downloads; `-` as the destination prints to the screen.
 4. `s3 rb --force` removes a bucket and its objects, which is how you stop a bill.

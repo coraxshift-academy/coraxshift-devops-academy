@@ -1,0 +1,11 @@
+# Floci gives you AWS services on your own machine, for free.
+# No account, no auth token, no feature gates. Same port and credentials as Floci.
+services:
+  floci:
+    image: floci/floci:latest
+    ports:
+      - "4566:4566"
+    volumes:
+      - floci-data:/var/lib/floci
+volumes:
+  floci-data:

@@ -18,11 +18,11 @@ provider "aws" {
   s3_use_path_style           = true
 
   endpoints {
-    dynamodb       = var.localstack_endpoint
-    secretsmanager = var.localstack_endpoint
-    s3             = var.localstack_endpoint
-    sns            = var.localstack_endpoint
-    sqs            = var.localstack_endpoint
-    ssm            = var.localstack_endpoint
+    dynamodb       = var.emulator_endpoint
+    secretsmanager = var.emulator_endpoint
+    s3             = var.emulator_endpoint
+    sns            = var.emulator_endpoint
+    sqs            = var.emulator_endpoint
+    ssm            = var.emulator_endpoint
   }
 }
