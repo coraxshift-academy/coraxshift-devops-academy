@@ -13,7 +13,6 @@
 
 </div>
 
-> **The code for this course is in [`files/`](files).** Every Azure command is a runnable script, and the storage labs run against Azurite on your own machine, so you practise for free before you touch a real account.
 
 ## What you will be able to do
 
@@ -60,3 +59,16 @@ Every class ends with cleanup. Azure charges by the minute for some services, so
 ## Access and licence
 
 This course is paid material. See the repository [`LICENSE`](../../LICENSE). Code samples may be used freely in your own projects.
+
+## 📂 What is in this course folder
+
+Everything this course needs is here. Nothing is hidden in another repository.
+
+| Path | What it is |
+|---|---|
+| `GETTING-STARTED.md` | Every command to run, with the expected output after each one |
+| `LICENSE` | Usage terms. This is paid course material |
+| `README.md` | This page: what the course is and what is inside it |
+| `assets/` | Banner and logo used at the top of this page |
+| `course/` | The lessons: overview, classes, quiz, assignment, troubleshooting, role play, recap (9 files) |
+| `files/` | The runnable code. Every command and its expected output is in [GETTING-STARTED.md](GETTING-STARTED.md) (9 files) |

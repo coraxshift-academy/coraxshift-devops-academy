@@ -9,8 +9,7 @@
 [![Time](https://img.shields.io/badge/time-about%2010%20hours-f59e0b?style=for-the-badge&labelColor=0b1020)](#️-how-long-it-takes)
 [![Cost](https://img.shields.io/badge/cost%20to%20practise-%240-22c55e?style=for-the-badge&labelColor=0b1020)](GETTING-STARTED.md)
 
-> **The code for this course is in [`files/`](files). A working app with passing tests, plus the CI and CD workflow files to copy into your repository.**
-> Start with [`files/README.md`](files/README.md): prerequisites, learning objectives, both the local and the cloud way to run it, expected output for every step, and cleanup.
+> Start with [`files/README.md`](GETTING-STARTED.md): prerequisites, learning objectives, both the local and the cloud way to run it, expected output for every step, and cleanup.
 
 
 ### 👋 Check every change automatically, deliver it safely, and roll back when something goes wrong.
@@ -22,6 +21,19 @@
 </div>
 
 ---
+
+## 📂 What is in this course folder
+
+Everything this course needs is here. Nothing is hidden in another repository.
+
+| Path | What it is |
+|---|---|
+| `GETTING-STARTED.md` | Every command to run, with the expected output after each one |
+| `LICENSE` | Usage terms. This is paid course material |
+| `README.md` | This page: what the course is and what is inside it |
+| `assets/` | Banner and logo used at the top of this page |
+| `course/` | The lessons: overview, classes, quiz, assignment, troubleshooting, role play, recap (9 files) |
+| `files/` | The runnable code. Every command and its expected output is in [GETTING-STARTED.md](GETTING-STARTED.md) (7 files) |
 
 ## 🎯 What you will be able to do
 
