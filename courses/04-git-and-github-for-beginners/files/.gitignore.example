@@ -1,0 +1,9 @@
+# Copy this file to .gitignore in your own projects.
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+terraform.tfstate
+terraform.tfstate.backup
+.terraform/
