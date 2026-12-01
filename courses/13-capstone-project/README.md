@@ -10,6 +10,18 @@
 
 ---
 
+## 📂 What is in this course folder
+
+Everything this course needs is here. Nothing is hidden in another repository.
+
+| Path | What it is |
+|---|---|
+| `GETTING-STARTED.md` | Every command to run, with the expected output after each one |
+| `LICENSE` | Usage terms. This is paid course material |
+| `README.md` | This page: what the course is and what is inside it |
+| `course/` | The lessons: overview, classes, quiz, assignment, troubleshooting, role play, recap (7 files) |
+| `files/` | The runnable code. Every command and its expected output is in [GETTING-STARTED.md](GETTING-STARTED.md) (6 files) |
+
 ## What this course is
 
 This is where the twelve courses before it become one story. You take CoraxReads, the app you have been shipping in pieces, and show it running like a real service: built by a pipeline, deployed by Git, watched by dashboards, and recoverable when something breaks.

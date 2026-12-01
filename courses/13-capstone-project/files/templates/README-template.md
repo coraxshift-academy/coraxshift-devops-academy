@@ -6,7 +6,7 @@
 One paragraph a non-engineer can follow.
 
 ## Architecture
-See [docs/architecture.md](docs/architecture.md).
+See `docs/architecture.md`.
 
 ## Run it locally
 ```bash

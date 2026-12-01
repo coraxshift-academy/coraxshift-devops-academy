@@ -19,11 +19,24 @@
 
 ---
 
+## 📂 What is in this course folder
+
+Everything this course needs is here. Nothing is hidden in another repository.
+
+| Path | What it is |
+|---|---|
+| `GETTING-STARTED.md` | Every command to run, with the expected output after each one |
+| `LICENSE` | Usage terms. This is paid course material |
+| `README.md` | This page: what the course is and what is inside it |
+| `assets/` | Banner and logo used at the top of this page |
+| `course/` | The lessons: overview, classes, quiz, assignment, troubleshooting, role play, recap (15 files) |
+| `files/` | The runnable code. Every command and its expected output is in [GETTING-STARTED.md](GETTING-STARTED.md) (9 files) |
+| `scripts/` | Supporting folder (1 files) |
+
 > [!WARNING]
 > **DRAFT, not yet tested in a live AWS account.** The steps were written from AWS's documented behaviour and the shell commands were syntax-checked, but nobody has yet run every click in a real account. AWS also moves buttons around. Your instructor will confirm this notice is gone before you start.
 
-> **The code for this course is in [`files/`](files). Every AWS command is a runnable script, and Floci lets you practise them for free before touching a real account.**
-> Start with [`files/README.md`](files/README.md): prerequisites, learning objectives, both the local and the cloud way to run it, expected output for every step, and cleanup.
+> Start with [`files/README.md`](GETTING-STARTED.md): prerequisites, learning objectives, both the local and the cloud way to run it, expected output for every step, and cleanup.
 
 
 ## 🎯 What you will be able to do
