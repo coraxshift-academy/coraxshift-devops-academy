@@ -1,0 +1,44 @@
+---
+- name: Prepare web application files on localhost
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  vars:
+    web_root: /tmp/web_app
+
+  tasks:
+    - name: Check current user
+      ansible.builtin.command:
+        cmd: whoami
+      register: whoami_output
+      changed_when: false
+
+    - name: Create web directory
+      ansible.builtin.file:
+        path: "{{ web_root }}"
+        state: directory
+        mode: "0755"
+
+    - name: Create a simple HTML file for the web application
+      ansible.builtin.copy:
+        dest: "{{ web_root }}/index.html"
+        content: "<html><body><h1>Welcome to My Web Application</h1></body></html>"
+        mode: "0644"
+
+    - name: List files in web directory
+      ansible.builtin.command:
+        cmd: ls -la "{{ web_root }}"
+      register: web_ls_output
+      changed_when: false
+
+    - name: Write a summary report
+      ansible.builtin.copy:
+        dest: "{{ web_root }}/summary.txt"
+        mode: "0644"
+        content: |
+          User: {{ whoami_output.stdout }}
+          Host: {{ ansible_facts["hostname"] }}
+          OS: {{ ansible_facts["distribution"] }} {{ ansible_facts["distribution_version"] }}
+
+          Files in {{ web_root }}:
+          {{ web_ls_output.stdout }}

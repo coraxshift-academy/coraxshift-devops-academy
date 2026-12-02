@@ -1,0 +1,85 @@
+---
+- name: Create workspace files and system checks in ansible execution environment
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  vars:
+    workspace_dir: /tmp/ansible_practice
+    filename: file.txt
+    directoryname: automation
+
+  tasks:
+    - name: Create workspace directory
+      ansible.builtin.file:
+        path: "{{ workspace_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Create a file in the workspace directory
+      ansible.builtin.file:
+        path: "{{ workspace_dir }}/{{ filename }}"
+        state: touch
+        mode: "0644"
+
+    - name: Create automation subdirectory
+      ansible.builtin.file:
+        path: "{{ workspace_dir }}/{{ directoryname }}"
+        state: directory
+        mode: "0755"
+
+    - name: Check present working directory inside automation folder
+      ansible.builtin.shell:
+        cmd: pwd
+        chdir: "{{ workspace_dir }}/{{ directoryname }}"
+      register: pwd_output
+      changed_when: false
+
+    - name: List all files in the workspace directory
+      ansible.builtin.command:
+        cmd: ls -la "{{ workspace_dir }}"
+      register: ls_output
+      changed_when: false
+
+    - name: Check file size in the workspace directory
+      ansible.builtin.command:
+        cmd: du -h "{{ workspace_dir }}/{{ filename }}"
+      register: du_output
+      changed_when: false
+
+    - name: Run a Linux command directly
+      ansible.builtin.command:
+        cmd: df -h /tmp
+      register: disk_tmp
+      changed_when: false
+
+    - name: Run a Linux command with shell features (pipes, loops)
+      ansible.builtin.shell:
+        cmd: ls -la /tmp/ansible_practice | awk '{print $9, $5}'
+      register: file_sizes
+      changed_when: false
+
+    - name: Write a readable summary report
+      ansible.builtin.copy:
+        dest: "{{ workspace_dir }}/summary.txt"
+        mode: "0644"
+        content: |
+          my name is coraxshift and i am learning ansible in devops academy
+          happy to have you here
+
+          Working directory check:
+          {{ pwd_output.stdout }}
+
+          Uptime:
+          {{ uptime_output.stdout }}
+
+          File size:
+          {{ du_output.stdout }}
+
+          File list:
+          {{ ls_output.stdout }}
+
+          Disk usage:
+          {{ disk_tmp.stdout }}
+
+          File sizes:
+          {{ file_sizes.stdout }}

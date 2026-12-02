@@ -1,0 +1,39 @@
+---
+- name: Practical Ansible localhost automation using postgresql_ee
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  vars:
+    workspace_dir: /tmp/ansible_practice
+    app_env: dev
+    app_port: 8080
+
+  tasks:
+    - name: Create workspace directory
+      ansible.builtin.file:
+        path: "{{ workspace_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write an environment config file
+      ansible.builtin.copy:
+        dest: "{{ workspace_dir }}/app.env"
+        mode: "0644"
+        content: |
+          APP_ENV={{ app_env }}
+          APP_PORT={{ app_port }}
+          MANAGED_BY=ansible-navigator (postgresql_ee)
+
+    - name: Check filesystem of the machine
+      ansible.builtin.command:
+        cmd: df -h
+      register: df_output
+      changed_when: false
+
+    - name: List all files in the directory
+      ansible.builtin.command:
+        cmd: ls -l "{{ workspace_dir }}"
+      register: ls_output
+      changed_when: false
+
+    
